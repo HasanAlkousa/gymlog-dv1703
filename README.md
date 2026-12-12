@@ -1,6 +1,7 @@
 # GymLog - Training Tracker System
 
-Final project for **DV1703**, Blekinge Institute of Technology.
+Final project for the course **DV1703 Database Technology** at Blekinge
+Institute of Technology (BTH), built in a team of two in 2026.
 
 GymLog is a web application for logging strength training. A user records
 every set (weight x reps), and the database turns that raw log into
@@ -12,6 +13,24 @@ database: personal records are maintained by triggers, session volume is a
 derived column kept in sync by triggers, and the estimated one-rep max is a
 stored function. **No ORM is used** - every statement is hand-written SQL in
 `queries.py` or a stored procedure call.
+
+![GymLog dashboard](docs/dashboard.png)
+
+## Features
+
+* Log a session set by set (weight, reps, RPE, warm-up), or start one from a program
+* Personal records are found and marked by a trigger as soon as a set is logged
+* Session volume is kept up to date by triggers
+* Progression chart per exercise, with estimated one-rep max per week
+* Lifts that have stopped improving, muscle-group balance, weekly consistency
+  and a relative strength ranking between users
+* Program adherence: planned sets compared with what was actually done
+* Body weight tracking
+* Accounts with hashed passwords
+
+| Progression for one exercise | Logging a session |
+| --- | --- |
+| ![Progression chart](docs/statistics.png) | ![Session with sets](docs/session.png) |
 
 ## Requirements
 
@@ -77,3 +96,4 @@ Read from the environment, with defaults in `db.py`:
 | `app.py` | Flask routes |
 | `seed_data.py` | Generates realistic training history |
 | `templates/`, `static/` | Interface |
+| `docs/` | Screenshots for this README |
